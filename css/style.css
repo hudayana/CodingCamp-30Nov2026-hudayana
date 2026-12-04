@@ -193,6 +193,7 @@ body {
 .dashboard {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: stretch;
   gap: 1.25rem;
   padding: 0 2rem 2rem;
   max-width: 1200px;
@@ -375,16 +376,17 @@ body {
    QUICK LINKS
 ═══════════════════════════════════════════════════ */
 .link-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
 }
 
-@media (max-width: 480px) {
-  .link-form { grid-template-columns: 1fr; }
+.link-form .btn {
+  align-self: flex-start;
 }
 
 .link-input {
+  width: 100%;
   padding: 0.5rem 0.75rem;
   border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
