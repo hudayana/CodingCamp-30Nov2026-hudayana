@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════════
+         HEADER — Greeting + Theme Toggle + Custom Name
+    ══════════════════════════════════════════ -->
+    <header class="header">
+      <div class="header__left">
+        <p class="greeting" id="greeting">Selamat pagi,</p>
+        <div class="name-wrap">
+          <h1 class="username" id="username">Traveler</h1>
+          <button class="btn-icon" id="btn-edit-name" aria-label="Edit nama">
+            ✏️
+          </button>
+        </div>
+        <!-- inline edit form (hidden by default) -->
+        <form class="name-form hidden" id="name-form">
+          <input
+            type="text"
+            id="name-input"
+            class="name-input"
+            placeholder="Masukkan namamu…"
+            maxlength="30"
+          />
+          <button type="submit" class="btn btn--small">Simpan</button>
+        </form>
+      </div>
+
+      <div class="header__right">
+        <p class="date-time" id="date-time"></p>
+        <!-- CHALLENGE 1: Light / Dark Mode -->
+        <button class="btn-icon theme-toggle" id="theme-toggle" aria-label="Toggle tema">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- ══════════════════════════════════════════
+           FOCUS TIMER
+      ══════════════════════════════════════════ -->
+      <section class="card" id="timer-section">
+        <h2 class="card__title">⏱ Focus Timer</h2>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button class="btn" id="btn-start">Mulai</button>
+          <button class="btn btn--secondary" id="btn-pause">Jeda</button>
+          <button class="btn btn--ghost" id="btn-reset">Reset</button>
+        </div>
+        <div class="timer-presets">
+          <span class="preset-label">Preset:</span>
+          <button class="btn btn--small btn--ghost preset" data-minutes="25">25 min</button>
+          <button class="btn btn--small btn--ghost preset" data-minutes="15">15 min</button>
+          <button class="btn btn--small btn--ghost preset" data-minutes="5">5 min</button>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           TO-DO LIST
+      ══════════════════════════════════════════ -->
+      <section class="card" id="todo-section">
+        <div class="card__header">
+          <h2 class="card__title">✅ To-Do List</h2>
+          <!-- CHALLENGE 3: Sort Tasks -->
+          <div class="sort-wrap">
+            <label for="sort-select" class="sort-label">Urutkan:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="default">Default</option>
+              <option value="az">A → Z</option>
+              <option value="za">Z → A</option>
+              <option value="done">Selesai dulu</option>
+              <option value="undone">Belum selesai dulu</option>
+            </select>
+          </div>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="Tambah tugas baru…"
+            maxlength="80"
+          />
+          <button type="submit" class="btn">Tambah</button>
+        </form>
+
+        <ul class="todo-list" id="todo-list">
+          <!-- items injected by JS -->
+        </ul>
+
+        <div class="todo-footer">
+          <span class="todo-count" id="todo-count">0 tugas tersisa</span>
+          <button class="btn btn--ghost btn--small" id="btn-clear-done">
+            Hapus selesai
+          </button>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════
+           QUICK LINKS
+      ══════════════════════════════════════════ -->
+      <section class="card" id="links-section">
+        <h2 class="card__title">🔗 Quick Links</h2>
+
+        <form class="link-form" id="link-form">
+          <input
+            type="text"
+            id="link-label"
+            class="link-input"
+            placeholder="Label (cth: GitHub)"
+            maxlength="30"
+          />
+          <input
+            type="url"
+            id="link-url"
+            class="link-input"
+            placeholder="URL (https://…)"
+          />
+          <button type="submit" class="btn">Tambah</button>
+        </form>
+
+        <div class="links-grid" id="links-grid">
+          <!-- link cards injected by JS -->
+        </div>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
