@@ -359,6 +359,43 @@ body {
   color: var(--text-muted);
 }
 
+/* Edit button */
+.btn--edit {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s, color var(--transition);
+  opacity: 0;
+}
+.todo-item:hover .btn--edit { opacity: 1; }
+.btn--edit:hover {
+  color: var(--accent);
+  transform: scale(1.15);
+}
+
+/* Inline edit state */
+.todo-item--editing {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  border-color: var(--accent);
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+}
+
 .todo-footer {
   display: flex;
   align-items: center;

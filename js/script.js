@@ -248,13 +248,20 @@ function renderTasks() {
     span.className   = "todo-item__text";
     span.textContent = task.text;
 
+    // Edit button
+    const editBtn = document.createElement("button");
+    editBtn.className   = "btn--edit";
+    editBtn.textContent = "✏️";
+    editBtn.setAttribute("aria-label", "Edit tugas");
+    editBtn.addEventListener("click", () => startEdit(task.id, li, span));
+
     const del = document.createElement("button");
     del.className   = "btn--danger";
     del.textContent = "🗑";
     del.setAttribute("aria-label", "Hapus tugas");
     del.addEventListener("click", () => deleteTask(task.id));
 
-    li.append(cb, span, del);
+    li.append(cb, span, editBtn, del);
     todoList.appendChild(li);
   });
 
@@ -263,6 +270,57 @@ function renderTasks() {
   todoCount.textContent = remaining === 0
     ? "Semua tugas selesai 🎉"
     : `${remaining} tugas tersisa`;
+}
+
+function startEdit(id, li, span) {
+  // Prevent opening multiple edit rows at once
+  if (todoList.querySelector(".todo-item--editing")) return;
+
+  li.classList.add("todo-item--editing");
+  span.classList.add("hidden");
+
+  const task = tasks.find((t) => t.id === id);
+
+  const input = document.createElement("input");
+  input.type      = "text";
+  input.className = "todo-edit-input";
+  input.value     = task.text;
+  input.maxLength = 80;
+
+  const saveBtn = document.createElement("button");
+  saveBtn.className   = "btn btn--small";
+  saveBtn.textContent = "Simpan";
+  saveBtn.addEventListener("click", () => saveEdit(id, input.value));
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.className   = "btn btn--small btn--ghost";
+  cancelBtn.textContent = "Batal";
+  cancelBtn.addEventListener("click", () => renderTasks());
+
+  // Insert after span, before edit/delete buttons
+  span.insertAdjacentElement("afterend", cancelBtn);
+  span.insertAdjacentElement("afterend", saveBtn);
+  span.insertAdjacentElement("afterend", input);
+
+  input.focus();
+  input.select();
+
+  // Save on Enter, cancel on Escape
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter")  { e.preventDefault(); saveEdit(id, input.value); }
+    if (e.key === "Escape") { renderTasks(); }
+  });
+}
+
+function saveEdit(id, newText) {
+  const text = newText.trim();
+  if (!text) return;
+  const task = tasks.find((t) => t.id === id);
+  if (task) {
+    task.text = text;
+    saveTasks();
+    renderTasks();
+  }
 }
 
 function addTask(text) {
